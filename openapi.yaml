@@ -1,0 +1,207 @@
+openapi: 3.0.4
+info:
+  title: Patent Search
+  description: >-
+    Patent Search finds US patents granted since 1976 by keywords in the title
+    and abstract, by owner, by inventor or by CPC classification, narrowed by
+    grant year. Combine any of them: solid state battery patents owned by Toyota
+    since 2020. Results come back newest first with number, title, grant date,
+    owner and primary class, 25 per page. Updated weekly from USPTO.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/patentsearch:
+    get:
+      summary: Patent Search
+      description: >-
+        Search US patents by keywords, owner, inventor and CPC class, newest
+        first
+      operationId: patentsearch
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Keywords that must all appear in the title or abstract
+          example: solid state battery
+        - name: assignee
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Owner (company) name, for example Toyota or International Business
+            Machines
+          example: Toyota
+        - name: inventor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Inventor's first and last name
+          example: Jane Smith
+        - name: cpc
+          in: query
+          schema:
+            type: string
+          required: false
+          description: CPC subclass (H01M) or main group (H01M10)
+          example: H01M10
+        - name: yearFrom
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Only patents granted in or after this year
+          example: 2020
+        - name: yearTo
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Only patents granted in or before this year
+          example: 2026
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Results per page, 1-25 (10 when omitted)
+          example: 10
+        - name: page
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Page number, starting at 1
+          example: 1
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  query:
+                    q: solid state battery
+                    assignee: Toyota
+                    inventor: null
+                    cpc: null
+                    yearFrom: null
+                    yearTo: null
+                  assigneeMatches:
+                    - name: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      patents: 39463
+                    - name: >-
+                        Toyota Motor Engineering & Manufacturing North America,
+                        Inc.
+                      patents: 4350
+                    - name: KABUSHIKI KAISHA TOYOTA JIDOSHOKKI
+                      patents: 1883
+                    - name: Toyota Jidosha Kogyo Kabushiki Kaisha
+                      patents: 1812
+                    - name: TOYOTA BOSHOKU KABUSHIKI KAISHA
+                      patents: 1320
+                  ignoredTerms: []
+                  total: 316
+                  page: 1
+                  limit: 10
+                  pages: 32
+                  results:
+                    - patentNumber: '12811154'
+                      title: Battery electric vehicle comprising an electrode
+                      grantDate: '2026-11-24'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M4/624
+                    - patentNumber: '12794012'
+                      title: Sulfide solid electrolyte and solid state battery
+                      grantDate: '2026-11-10'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M10/0562
+                    - patentNumber: '12785140'
+                      title: Electrode for all-solid state battery
+                      grantDate: '2026-11-03'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M10/0562
+                    - patentNumber: '12785089'
+                      title: Electrode layer and all-solid state battery
+                      grantDate: '2026-11-03'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M4/485
+                    - patentNumber: '12785085'
+                      title: >-
+                        Electrode, all-solid-state battery, and method of
+                        producing electrode
+                      grantDate: '2026-11-03'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M4/366
+                    - patentNumber: '12770915'
+                      title: >-
+                        Solid-state battery and method for producing solid-state
+                        battery
+                      grantDate: '2026-10-20'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M10/0562
+                    - patentNumber: '12770862'
+                      title: >-
+                        Composite particle, positive electrode, all-solid-state
+                        battery, and method for producing composite particle
+                      grantDate: '2026-10-20'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M4/366
+                    - patentNumber: '12731815'
+                      title: All solid state battery
+                      grantDate: '2026-09-08'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M10/0562
+                    - patentNumber: '12731781'
+                      title: Electrode and all-solid-state battery
+                      grantDate: '2026-09-08'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M4/362
+                    - patentNumber: '12731780'
+                      title: Electrode and all-solid-state battery
+                      grantDate: '2026-09-08'
+                      assignee: TOYOTA JIDOSHA KABUSHIKI KAISHA
+                      primaryCpc: H01M4/362
+                  dataAsOf:
+                    patents: '2026-11-24'
+                    maintenanceFees: '2026-11-23'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
