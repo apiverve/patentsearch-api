@@ -1,0 +1,16 @@
+name: apiverve_patentsearch
+description: "Patent Search finds US patents granted since 1976 by keywords in the title and abstract, by owner, by inventor or by CPC classification, narrowed by grant year. Combine any of them: solid state battery patents owned by Toyota since 2020. Results come back newest first with number, title, grant date, owner and primary class, 25 per page. Updated weekly from USPTO."
+version: 1.2.7
+homepage: https://apiverve.com/marketplace/patentsearch?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/patentsearch-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
