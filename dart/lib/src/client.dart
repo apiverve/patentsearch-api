@@ -55,7 +55,7 @@ final _formatPatterns = {
 /// * [cpc] - CPC subclass (H01M) or main group (H01M10) [maxLength: 20]
 /// * [yearFrom] - Only patents granted in or after this year [min: 1976, max: 2100]
 /// * [yearTo] - Only patents granted in or before this year [min: 1976, max: 2100]
-/// * [limit] - Results per page, 1-25 (10 when omitted) [min: 1, max: 25]
+/// * [limit] - Results per page, 1-25 (10 when omitted); free plans get up to 5 [min: 1, max: 25]
 /// * [page] - Page number, starting at 1 [min: 1, max: 10000]
 class PatentsearchClient {
   final String apiKey;
