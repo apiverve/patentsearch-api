@@ -47,7 +47,7 @@ namespace APIVerve.API.PatentSearch
         public int? YearTo { get; set; }
 
         /// <summary>
-        /// Results per page, 1-25 (10 when omitted)
+        /// Results per page, 1-25 (10 when omitted); free plans get up to 5
         /// </summary>
         [JsonProperty("limit")]
         public int? Limit { get; set; }
