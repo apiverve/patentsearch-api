@@ -21,8 +21,7 @@ async function callPatentSearchAPI() {
             cpc: &#x27;H01M10&#x27;,
             yearFrom: 2020,
             yearTo: 2026,
-            limit: 10,
-            page: 1
+            limit: 10
         });
 
     const response = await fetch(`${API_URL}?${params}`, {

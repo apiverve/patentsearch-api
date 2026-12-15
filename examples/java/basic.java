@@ -21,7 +21,6 @@ public class BasicExample {
         parameters.put(&quot;yearFrom&quot;, 2020);
         parameters.put(&quot;yearTo&quot;, 2026);
         parameters.put(&quot;limit&quot;, 10);
-        parameters.put(&quot;page&quot;, 1);
 
             // Execute the API request
             APIResponse response = client.execute(parameters);

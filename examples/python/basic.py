@@ -18,7 +18,7 @@ def call_patentsearch_api():
     """
     try:
         # Query parameters
-        params &#x3D; {&#x27;q&#x27;: &#x27;solid state battery&#x27;, &#x27;assignee&#x27;: &#x27;Toyota&#x27;, &#x27;inventor&#x27;: &#x27;Jane Smith&#x27;, &#x27;cpc&#x27;: &#x27;H01M10&#x27;, &#x27;yearFrom&#x27;: 2020, &#x27;yearTo&#x27;: 2026, &#x27;limit&#x27;: 10, &#x27;page&#x27;: 1}
+        params &#x3D; {&#x27;q&#x27;: &#x27;solid state battery&#x27;, &#x27;assignee&#x27;: &#x27;Toyota&#x27;, &#x27;inventor&#x27;: &#x27;Jane Smith&#x27;, &#x27;cpc&#x27;: &#x27;H01M10&#x27;, &#x27;yearFrom&#x27;: 2020, &#x27;yearTo&#x27;: 2026, &#x27;limit&#x27;: 10}
 
         headers = {
             'x-api-key': API_KEY

@@ -76,7 +76,7 @@ paths:
           schema:
             type: integer
           required: false
-          description: Results per page, 1-25 (10 when omitted)
+          description: Results per page, 1-25 (10 when omitted); free plans get up to 5
           example: 10
         - name: page
           in: query

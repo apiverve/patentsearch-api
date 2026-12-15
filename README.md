@@ -37,8 +37,7 @@ async function callPatentSearchAPI() {
             cpc: 'H01M10',
             yearFrom: 2020,
             yearTo: 2026,
-            limit: 10,
-            page: 1
+            limit: 10
         });
 
         const response = await fetch(`https://api.apiverve.com/v1/patentsearch?${params}`, {
@@ -61,7 +60,7 @@ callPatentSearchAPI();
 ### Using cURL
 
 ```bash
-curl -X GET "https://api.apiverve.com/v1/patentsearch?q=solid%20state%20battery&assignee=Toyota&inventor=Jane%20Smith&cpc=H01M10&yearFrom=2020&yearTo=2026&limit=10&page=1" \
+curl -X GET "https://api.apiverve.com/v1/patentsearch?q=solid%20state%20battery&assignee=Toyota&inventor=Jane%20Smith&cpc=H01M10&yearFrom=2020&yearTo=2026&limit=10" \
   -H "x-api-key: YOUR_API_KEY_HERE"
 ```
 
